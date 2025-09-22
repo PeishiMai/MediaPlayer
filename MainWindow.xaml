@@ -1,0 +1,102 @@
+﻿<Window
+    x:Class="AudioPlayer.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="clr-namespace:AudioPlayer"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    Title="MainWindow"
+    Width="1400"
+    Height="800"
+    mc:Ignorable="d">
+    <Window.DataContext>
+        <local:MainViewModel />
+    </Window.DataContext>
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="auto" />
+            <RowDefinition Height="auto" />
+            <RowDefinition Height="auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+        <MediaElement
+            x:Name="Player"
+            Grid.Row="0"
+            MaxHeight="700"
+            Loaded="Player_Loaded"
+            LoadedBehavior="Manual"
+            ScrubbingEnabled="{Binding IsVideo}"
+            Source="{Binding MediaSource}"
+            Stretch="UniformToFill"
+            UnloadedBehavior="Stop"
+            Volume="{Binding Volume}" />
+        <Slider
+            x:Name="Position"
+            Grid.Row="1"
+            Width="auto"
+            VerticalAlignment="Center"
+            Maximum="{Binding Duration}"
+            Minimum="0"
+            Visibility="{Binding PositionVisibility}"
+            Value="{Binding Position, Mode=TwoWay}" />
+        <StackPanel
+            Grid.Row="2"
+            HorizontalAlignment="Center"
+            Orientation="Horizontal">
+            <TextBlock Margin="5" Text="{Binding Countdown, Mode=OneWay}" />
+            <Button
+                Width="100"
+                Margin="0,0,5,0"
+                Padding="5"
+                Command="{Binding OpenVideoCommand}"
+                Content="Open Video" />
+            <Button
+                Width="60"
+                Margin="0,0,5,0"
+                Padding="5"
+                Command="{Binding PlayCommand}"
+                Content="Play" />
+            <Button
+                Width="60"
+                Margin="0,0,5,0"
+                Padding="5"
+                Command="{Binding PauseCommand}"
+                Content="Pause" />
+            <Button
+                Width="60"
+                Margin="0,0,5,0"
+                Padding="5"
+                Command="{Binding StopCommand}"
+                Content="Stop" />
+
+            <TextBlock Margin="5" VerticalAlignment="Center">Music Volume</TextBlock>
+            <Slider
+                Width="100"
+                Margin="0,0,5,0"
+                VerticalAlignment="Center"
+                Maximum="1"
+                Minimum="0"
+                Value="{Binding MusicVolume}" />
+
+            <!--<TextBlock Margin="5" VerticalAlignment="Center">Speed</TextBlock>
+            <ComboBox ItemsSource="{Binding Speeds}" SelectedItem="{Binding SpeedRatio, ElementName=Player}" />-->
+            <TextBlock Margin="5"
+                       VerticalAlignment="Center" 
+                       Visibility="{Binding HasMultipleSounds, Converter={StaticResource BooleanToVisibilityConverter}}"
+                       >Mic Volume</TextBlock>
+            <Slider
+                Width="100"
+                Margin="0,0,5,0"
+                VerticalAlignment="Center"
+                Maximum="1"
+                Minimum="0"
+                Visibility="{Binding HasMultipleSounds, Converter={StaticResource BooleanToVisibilityConverter}}"
+                Value="{Binding MicVolume}" />
+        </StackPanel>
+        <TextBox
+            Grid.Row="3"
+            Margin="5,5,0,0"
+            MinLines="2"
+            TextWrapping="Wrap" />
+    </Grid>
+</Window>
